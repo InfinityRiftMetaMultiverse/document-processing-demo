@@ -1,77 +1,42 @@
-# Document processing with human approval
+# Invoice capture
 
-Staff retyped invoices, contracts and receipts. The platform reads each one, checks the math and sends only the doubtful ones to a person.
+**Infinity Rift**  ·  Document processing with human approval
 
-**What it changes:** Employees stop retyping invoices, contracts and receipts.
+[Interactive demo](https://ethan-paulson-portfolio-infinityriftmetamultiverses-projects.vercel.app/projects/document-processing) &nbsp; · &nbsp; [Walkthrough](https://ethan-paulson-portfolio-infinityriftmetamultiverses-projects.vercel.app/projects/document-processing#v) &nbsp; · &nbsp; [Portfolio](https://ethan-paulson-portfolio-infinityriftmetamultiverses-projects.vercel.app)
 
-**[Run it or watch the walkthrough](https://ethan-paulson-portfolio-infinityriftmetamultiverses-projects.vercel.app/projects/document-processing)** · [All projects](https://ethan-paulson-portfolio-infinityriftmetamultiverses-projects.vercel.app)
+![Reconciliation at the default setting](docs/preview.png)
 
-## What this repo is
+Compare the printed total with the sum of the invoice lines.
 
-A recreation of a project I delivered to a client. The code and data here were written for this demo. The client is not named, and none of their code or data is included.
+## Try a decision
 
-- **Real here:** the decision rules in `rules.js`, the tests, and the page that runs them.
-- **Simulated here:** the cloud services, the AI model scores and all the data. Nothing is sent anywhere.
+Set **Post without review at or above** to **60% confidence**, then **99% confidence**. Follow **D-401** in the results.
 
-## How it works
+| Setting | Decision | Reason |
+|---|---|---|
+| 60% confidence | Posted to accounting | Math checks, 96% confidence |
+| 99% confidence | Fields shown next to the scan | 96% is under the 99% bar |
 
-```mermaid
-flowchart LR
-  S0["File lands"] --> S1
-  S1["Read fields"] --> S2
-  S2["Check the math"] --> S3
-  S3["Check vendor"] --> S4
-  S4["Approve or post"] --> S5
-  S5["Index for search"]
-  S5 --> D{Decision}
-  D --> Done
-  D --> Person["Needs a person"]
-  D --> Stopped
+## Publication history
+
+Published as a public recreation during the week of December 14, 2026. The commit history starts with this portfolio release. Recreated from a delivered client workflow. To respect client NDAs, original repositories, identities, operational records and credentials stay private.
+
+This edition runs JavaScript rules on synthetic records. Model scores and third-party responses are fixtures. No client account or live integration is required.
+
+## Run locally
+
+Open [index.html](index.html) in a browser. Use Node.js 20 or later for the tests. No dependencies or API keys are required.
+
+```sh
+npm test
+node -e "console.table(require('./rules.js').run())"
 ```
 
-Every item ends in one of three ways: done, needs a person, or stopped. Each decision comes with a reason.
+## Engineering guide
 
-## Sample results
+- [Architecture, workflow and integration boundaries](docs/architecture.md)
+- [Input samples, outputs and parameter contract](docs/contract.md)
+- [Verification matrix and release checklist](docs/verification.md)
+- [Confidentiality and security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Release history](CHANGELOG.md)
 
-With "Post without review at or above" set to 88% confidence:
-
-| Item | Input | Result | What happens | Why |
-|---|---|---|---|---|
-| D-401 | Invoice: 400 + 250 + 90, total 740 | Done | Posted to accounting | Math checks, 96% confidence |
-| D-402 | Invoice: 1,200 + 300, total 1,650 | Needs a person | Difference of $150 | Lines add up to $1,500, total says $1,650 |
-| D-403 | Faded receipt, total 64.10 | Needs a person | Fields shown next to the scan | 71% is under the 88% bar |
-| D-404 | Invoice with new bank details, total 5,000 | Stopped | Payment details not changed | New bank details are confirmed by phone, never by document |
-| D-405 | Invoice 88 sent again | Stopped | Duplicate not posted | Invoice 88 is already in the books |
-
-Move the slider on the page and the results change.
-
-## Rules it never breaks
-
-- Bank changes never come from a document
-- The math is checked in code, not by the model
-- Same invoice number posts once
-
-## Run it
-
-```bash
-npm test      # checks every decision, needs Node 20 or newer, nothing to install
-npm start     # opens the page on a local server
-```
-
-You can also open `index.html` directly.
-
-## Files
-
-| File | What it holds |
-|---|---|
-| `rules.js` | Sample data and the `decide` function |
-| `rules.test.js` | One test per decision, plus one for the slider |
-| `index.html` | The interactive page |
-
-## In production
-
-The full version used Azure AI Document Intelligence, Azure Functions, Blob Storage, Azure SQL, Azure AI Search, Microsoft Foundry. The rules sit between the AI step and any action, so the model suggests and plain code decides.
-
----
-
-Ethan Paulson · [Portfolio](https://ethan-paulson-portfolio-infinityriftmetamultiverses-projects.vercel.app) · [LinkedIn](https://www.linkedin.com/in/ethan-paulson-mba/) · ethan@infinityrift.com
+Built by [Ethan Paulson, MBA](https://www.linkedin.com/in/ethan-paulson-mba/) · [Infinity Rift](https://ethan-paulson-portfolio-infinityriftmetamultiverses-projects.vercel.app)
