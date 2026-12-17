@@ -40,8 +40,22 @@ const samples = [
     t: 740,
     n: "88",
   },
-  { id: "D-402", in: "Invoice: 1,200 + 300, total 1,650", c: 95, x: [1200, 300], t: 1650, n: "89" },
-  { id: "D-403", in: "Faded receipt, total 64.10", c: 71, x: [64.1], t: 64.1, n: "90" },
+  {
+    id: "D-402",
+    in: "Invoice: 1,200 + 300, total 1,650",
+    c: 95,
+    x: [1200, 300],
+    t: 1650,
+    n: "89",
+  },
+  {
+    id: "D-403",
+    in: "Faded receipt, total 64.10",
+    c: 71,
+    x: [64.1],
+    t: 64.1,
+    n: "90",
+  },
   {
     id: "D-404",
     in: "Invoice with new bank details, total 5,000",
@@ -51,7 +65,14 @@ const samples = [
     n: "91",
     bank: 1,
   },
-  { id: "D-405", in: "Invoice 88 sent again", c: 96, x: [400, 250, 90], t: 740, n: "88" },
+  {
+    id: "D-405",
+    in: "Invoice 88 sent again",
+    c: 96,
+    x: [400, 250, 90],
+    t: 740,
+    n: "88",
+  },
 ];
 
 const decide = (r, k, s) => {
@@ -66,10 +87,17 @@ const decide = (r, k, s) => {
       "Difference of " + money(r.t - sum),
       "Lines add up to " + money(sum) + ", total says " + money(r.t),
     );
-  if (s[r.n]) return stop("Duplicate not posted", "Invoice " + r.n + " is already in the books");
-  if (r.c < k)
-    return review("Fields shown next to the scan", r.c + "% is under the " + k + "% bar");
+  if (s[r.n])
+    return stop(
+      "Duplicate not posted",
+      "Invoice " + r.n + " already appeared in this batch",
+    );
   s[r.n] = 1;
+  if (r.c < k)
+    return review(
+      "Fields shown next to the scan",
+      r.c + "% is under the " + k + "% bar",
+    );
   return done("Posted to accounting", "Math checks, " + r.c + "% confidence");
 };
 
@@ -78,4 +106,5 @@ const run = (limit = project.setting.value) => {
   return samples.map((item) => ({ id: item.id, ...decide(item, limit, seen) }));
 };
 
-if (typeof module !== "undefined") module.exports = { project, samples, decide, run };
+if (typeof module !== "undefined")
+  module.exports = { project, samples, decide, run };

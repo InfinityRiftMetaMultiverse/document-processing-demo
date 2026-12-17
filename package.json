@@ -1,6 +1,6 @@
 {
   "name": "document-processing-demo",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "description": "Document processing with human approval",
   "scripts": {

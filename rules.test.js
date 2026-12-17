@@ -17,5 +17,14 @@ for (const row of run()) {
 }
 test("moving the limit to 99 changes D-401", () => {
   const row = run(99).find((r) => r.id === "D-401");
-  assert.deepEqual([row.result, row.out], ["review", "Fields shown next to the scan"]);
+  assert.deepEqual(
+    [row.result, row.out],
+    ["review", "Fields shown next to the scan"],
+  );
+});
+
+test("an invoice in review cannot be submitted twice in one batch", () => {
+  const batch = run(97);
+  assert.equal(batch.find((r) => r.id === "D-401").result, "review");
+  assert.equal(batch.find((r) => r.id === "D-405").result, "stop");
 });
